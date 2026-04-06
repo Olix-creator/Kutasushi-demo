@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KutaSushi – Fresh and Homemade</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@200;300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary": "#e9c176",
+        "on-primary": "#412d00",
+        "primary-container": "#c5a059",
+        "surface": "#131313",
+        "surface-dim": "#0a0a0a",
+        "surface-container-lowest": "#0e0e0e",
+        "surface-container-low": "#1c1b1b",
+        "surface-container": "#201f1f",
+        "surface-container-high": "#2a2a2a",
+        "surface-container-highest": "#353534",
+        "on-surface": "#e5e2e1",
+        "on-surface-variant": "#d1c5b4",
+        "outline": "#9a8f80",
+        "outline-variant": "#4e4639",
+        "background": "#131313",
+        "secondary": "#ffb4ac",
+        "on-secondary": "#690007",
+        "secondary-container": "#960711",
+        "whatsapp": "#25D366",
+        "error": "#ffb4ab",
+      },
+      fontFamily: {
+        headline: ["Noto Serif", "serif"],
+        body: ["Manrope", "sans-serif"],
+      },
+      borderRadius: {
+        DEFAULT: "0px", lg: "0px", xl: "0px", full: "9999px",
+      },
+    },
+  },
+};
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Manrope', sans-serif; background: #131313; color: #e5e2e1; overflow-x: hidden; }
+  h1, h2, h3, h4 { font-family: 'Noto Serif', serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; line-height: 1; }
+  .ms-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0e0e0e; }
+  ::-webkit-scrollbar-thumb { background: #e9c176; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Bamboo dot pattern */
+  .bamboo-pattern {
+    background-image: radial-gradient(rgba(233,193,118,0.06) 1px, transparent 0);
+    background-size: 36px 36px;
+  }
+
+  /* Seigaiha wave pattern */
+  .wave-pattern {
+    background-image: radial-gradient(circle at 50% 100%, transparent 20px, rgba(233,193,118,0.04) 21px, rgba(233,193,118,0.04) 22px, transparent 23px),
+      radial-gradient(circle at 0% 100%, transparent 20px, rgba(233,193,118,0.04) 21px, rgba(233,193,118,0.04) 22px, transparent 23px),
+      radial-gradient(circle at 100% 100%, transparent 20px, rgba(233,193,118,0.04) 21px, rgba(233,193,118,0.04) 22px, transparent 23px);
+    background-size: 40px 20px;
+  }
+
+  /* Cart slide */
+  #cart-panel { transform: translateX(100%); transition: transform 0.45s cubic-bezier(.77,0,.18,1); }
+  #cart-panel.open { transform: translateX(0); }
+  #cart-overlay { opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+  #cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  /* Modal */
+  #checkout-modal { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  #checkout-modal.open { opacity: 1; pointer-events: all; }
+  #checkout-inner { transform: translateY(30px); transition: transform 0.4s cubic-bezier(.77,0,.18,1); }
+  #checkout-modal.open #checkout-inner { transform: translateY(0); }
+
+  /* Nav scroll effect */
+  .nav-scrolled { background: rgba(19,19,19,0.97) !important; }
+
+  /* Category tab active */
+  .cat-tab.active { color: #412d00; background: #e9c176; }
+  .cat-tab { transition: all 0.2s; }
+
+  /* Menu card */
+  .menu-card { transition: transform 0.3s, box-shadow 0.3s; }
+  .menu-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+
+  /* Add to cart btn */
+  .add-btn { transition: all 0.2s; }
+  .add-btn:hover { background: #c5a059; }
+  .add-btn:active { transform: scale(0.95); }
+
+  /* Input styles */
+  input, textarea, select {
+    background: #0e0e0e !important;
+    border: 1px solid rgba(78,70,57,0.4) !important;
+    color: #e5e2e1 !important;
+    font-family: 'Manrope', sans-serif;
+    outline: none !important;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: #e9c176 !important;
+    box-shadow: 0 0 0 1px #e9c176 !important;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(209,197,180,0.35) !important; }
+
+  /* Golden glow button */
+  .btn-gold {
+    background: linear-gradient(135deg, #e9c176, #c5a059);
+    color: #412d00;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    transition: filter 0.2s, transform 0.15s;
+  }
+  .btn-gold:hover { filter: brightness(1.1); }
+  .btn-gold:active { transform: scale(0.97); }
+
+  /* Section fade in */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* Hero text animation */
+  @keyframes heroSlide { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-title { animation: heroSlide 0.9s ease 0.2s both; }
+  .hero-sub { animation: heroSlide 0.9s ease 0.5s both; }
+  .hero-btns { animation: heroSlide 0.9s ease 0.7s both; }
+
+  /* Delivery toggle */
+  .del-toggle.active { background: #e9c176; color: #412d00; }
+  .del-toggle { transition: all 0.2s; color: #d1c5b4; }
+
+  /* Order success */
+  #success-screen { display: none; }
+  #success-screen.show { display: flex; }
+
+  /* Mobile bottom nav */
+  @media (max-width: 767px) {
+    .main-content { padding-bottom: 80px; }
+  }
+
+  /* Quantity controls */
+  .qty-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: #2a2a2a; color: #e9c176; transition: background 0.15s; cursor: pointer; }
+  .qty-btn:hover { background: #353534; }
+
+  /* Logo circle */
+  .logo-circle {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: white;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    border: 1px solid rgba(233,193,118,0.3);
+    flex-shrink: 0;
+  }
+
+  /* Red badge for category headers */
+  .cat-badge {
+    background: #c0392b;
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    display: inline-block;
+    font-size: 0.95rem;
+    border-radius: 30px;
+  }
+
+  /* Price badge */
+  .price-badge {
+    background: #db7200;
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  /* Cart badge pulse */
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+  .cart-badge-pulse { animation: pulse 0.4s ease; }
+</style>
+</head>
+<body class="bg-background text-on-surface">
+
+<!-- ====== NAVIGATION ====== -->
+<nav id="main-nav" class="fixed top-0 w-full z-50 flex justify-between items-center px-5 md:px-10 py-3 transition-all duration-300 bg-[#131313]/85 backdrop-blur-xl border-b border-[#e9c176]/10">
+  <a href="#" class="flex items-center gap-3">
+    <!-- Logo SVG inline representation -->
+    <div class="logo-circle">
+      <svg viewBox="0 0 100 100" width="42" height="42">
+        <!-- Red sun -->
+        <circle cx="50" cy="30" r="22" fill="#c0392b"/>
+        <!-- Salmon nigiri simplified -->
+        <ellipse cx="38" cy="42" rx="18" ry="10" fill="#e07040"/>
+        <ellipse cx="38" cy="45" rx="14" ry="6" fill="white"/>
+        <!-- Maki roll simplified -->
+        <circle cx="60" cy="42" r="10" fill="#1a1a1a"/>
+        <circle cx="60" cy="42" r="7" fill="white"/>
+        <circle cx="60" cy="42" r="3" fill="#e07040"/>
+        <!-- Chopsticks -->
+        <line x1="25" y1="22" x2="55" y2="52" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="30" y1="18" x2="60" y2="48" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="font-headline text-[#e9c176] font-bold text-xl tracking-tight leading-none">Kutasushi</div>
+      <div class="text-[9px] text-[#e9c176]/60 tracking-[0.25em] uppercase font-light">Fresh and Homemade</div>
+    </div>
+  </a>
+
+  <div class="hidden md:flex gap-8 items-center font-body uppercase tracking-widest text-xs">
+    <a href="#menu" class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors">Menu</a>
+    <a href="#boxes" class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors">Box Selection</a>
+    <a href="#contact" class="text-[#e5e2e1] hover:text-[#e9c176] transition-colors">Contact</a>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <button id="cart-btn" onclick="openCart()" class="relative p-2 text-[#e9c176] hover:bg-[#353534]/50 transition-all">
+      <span class="material-symbols-outlined text-[26px]">shopping_bag</span>
+      <span id="cart-count" class="absolute -top-1 -right-1 bg-secondary text-on-secondary text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold hidden">0</span>
+    </button>
+    <button onclick="openCart()" class="btn-gold px-5 py-2.5 hidden md:block">Order Now</button>
+  </div>
+</nav>
+
+<!-- ====== CART OVERLAY ====== -->
+<div id="cart-overlay" class="fixed inset-0 z-[55] bg-black/70 backdrop-blur-sm" onclick="closeCart()"></div>
+
+<!-- ====== CART PANEL ====== -->
+<aside id="cart-panel" class="fixed right-0 top-0 h-full w-full max-w-sm z-[60] bg-[#0e0e0e] shadow-[-20px_0_60px_rgba(0,0,0,0.9)] flex flex-col">
+  <div class="flex justify-between items-center p-6 border-b border-[#e9c176]/10">
+    <div>
+      <h2 class="text-[#e9c176] font-headline text-xl font-bold">Votre Sélection</h2>
+      <p class="text-[#e5e2e1]/50 text-[11px] tracking-widest uppercase mt-0.5">KutaSushi · Fresh & Homemade</p>
+    </div>
+    <button onclick="closeCart()" class="text-[#e9c176] hover:bg-[#353534] p-1 transition-colors">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+  </div>
+
+  <div id="cart-items" class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-5">
+    <div id="cart-empty" class="flex flex-col items-center justify-center h-full text-center py-16">
+      <span class="material-symbols-outlined text-[#e9c176]/30 text-5xl mb-4">restaurant</span>
+      <p class="text-[#e5e2e1]/40 text-sm uppercase tracking-widest">Votre panier est vide</p>
+      <p class="text-[#e5e2e1]/25 text-xs mt-2">Ajoutez des articles du menu</p>
+    </div>
+  </div>
+
+  <div class="p-6 border-t border-[#e9c176]/10 space-y-4">
+    <!-- Delivery/Pickup toggle -->
+    <div class="flex bg-[#1c1b1b] p-1">
+      <button id="del-toggle" class="del-toggle active flex-1 py-2.5 text-[11px] font-bold tracking-wider uppercase" onclick="setDelivery(true)">
+        Livraison (+200 DA)
+      </button>
+      <button id="pick-toggle" class="del-toggle flex-1 py-2.5 text-[11px] font-bold tracking-wider uppercase" onclick="setDelivery(false)">
+        Retrait (Gratuit)
+      </button>
+    </div>
+    <!-- Price breakdown -->
+    <div class="space-y-2 text-sm">
+      <div class="flex justify-between text-[#d1c5b4]">
+        <span>Sous-total</span>
+        <span id="cart-subtotal">0 DA</span>
+      </div>
+      <div class="flex justify-between text-[#d1c5b4]">
+        <span>Livraison</span>
+        <span id="cart-delivery">200 DA</span>
+      </div>
+      <div class="flex justify-between font-bold text-[#e9c176] text-base pt-2 border-t border-[#e9c176]/15">
+        <span class="font-headline uppercase">Total</span>
+        <span id="cart-total">0 DA</span>
+      </div>
+    </div>
+    <button onclick="openCheckout()" id="checkout-btn" class="btn-gold w-full py-4 flex items-center justify-center gap-2 disabled:opacity-40" disabled>
+      <span class="material-symbols-outlined text-sm">receipt_long</span>
+      Passer Commande
+    </button>
+  </div>
+</aside>
+
+<!-- ====== CHECKOUT MODAL ====== -->
+<div id="checkout-modal" class="fixed inset-0 z-[70] flex items-end md:items-center justify-center p-0 md:p-6">
+  <div id="checkout-inner" class="bg-[#0e0e0e] w-full max-w-2xl max-h-[95vh] overflow-y-auto">
+    <!-- Header -->
+    <div class="flex justify-between items-center p-6 border-b border-[#e9c176]/10 sticky top-0 bg-[#0e0e0e] z-10">
+      <div>
+        <h2 class="font-headline text-2xl text-[#e9c176]">Finaliser la Commande</h2>
+        <p class="text-[#d1c5b4]/60 text-xs tracking-widest uppercase mt-1">Détails de livraison</p>
+      </div>
+      <button onclick="closeCheckout()" class="text-[#e9c176] hover:bg-[#353534] p-1 transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="p-6 space-y-6">
+      <!-- Delivery toggle -->
+      <div class="flex bg-[#1c1b1b] p-1">
+        <button id="co-del" class="del-toggle active flex-1 py-3 text-[11px] font-bold tracking-wider uppercase" onclick="setDelivery(true); syncToggles()">
+          Livraison (+200 DA)
+        </button>
+        <button id="co-pick" class="del-toggle flex-1 py-3 text-[11px] font-bold tracking-wider uppercase" onclick="setDelivery(false); syncToggles()">
+          Retrait (Gratuit)
+        </button>
+      </div>
+
+      <!-- Form -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="space-y-1">
+          <label class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#e9c176]">Nom Complet *</label>
+          <input id="f-name" type="text" placeholder="Votre nom" class="w-full p-3 text-sm rounded-none"/>
+        </div>
+        <div class="space-y-1">
+          <label class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#e9c176]">Téléphone *</label>
+          <input id="f-phone" type="tel" placeholder="0666 XX XX XX" class="w-full p-3 text-sm rounded-none"/>
+        </div>
+      </div>
+
+      <div id="address-section" class="space-y-2">
+        <div class="flex justify-between items-end">
+          <label class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#e9c176]">Adresse de Livraison *</label>
+          <button onclick="getLocation()" class="flex items-center gap-1.5 text-xs font-bold text-[#e9c176] hover:text-[#c5a059] transition-colors">
+            <span class="material-symbols-outlined text-[16px]">my_location</span>
+            Ma Position
+          </button>
+        </div>
+        <textarea id="f-address" rows="2" placeholder="Rue, bâtiment, appartement..." class="w-full p-3 text-sm rounded-none resize-none"></textarea>
+        <div id="location-msg" class="text-xs hidden"></div>
+        <div id="map-link-container" class="hidden">
+          <a id="map-link" href="#" target="_blank" class="flex items-center gap-2 text-xs text-[#e9c176] hover:underline">
+            <span class="material-symbols-outlined text-[14px]">location_on</span>
+            <span>Voir sur Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#e9c176]">Notes (optionnel)</label>
+        <textarea id="f-notes" rows="2" placeholder="Instructions spéciales, allergies..." class="w-full p-3 text-sm rounded-none resize-none"></textarea>
+      </div>
+
+      <!-- Order summary -->
+      <div class="bg-[#1c1b1b] p-5 space-y-3">
+        <h4 class="font-headline text-sm text-[#e9c176] uppercase tracking-wider">Récapitulatif</h4>
+        <div id="co-items" class="space-y-2 text-sm text-[#d1c5b4] max-h-36 overflow-y-auto no-scrollbar"></div>
+        <div class="border-t border-[#e9c176]/15 pt-3 space-y-1.5 text-sm">
+          <div class="flex justify-between text-[#d1c5b4]">
+            <span>Sous-total</span>
+            <span id="co-subtotal">—</span>
+          </div>
+          <div class="flex justify-between text-[#d1c5b4]">
+            <span>Livraison</span>
+            <span id="co-delivery">200 DA</span>
+          </div>
+          <div class="flex justify-between font-bold text-[#e9c176] text-base pt-2">
+            <span class="font-headline">Total</span>
+            <span id="co-total">—</span>
+          </div>
+        </div>
+        <!-- Estimated time -->
+        <div class="flex items-center gap-3 bg-[#2a2a2a] p-3 border-l-4 border-[#e9c176]">
+          <span class="material-symbols-outlined text-[#e9c176] text-lg">schedule</span>
+          <div>
+            <p class="text-[9px] uppercase tracking-widest text-[#d1c5b4]/70">Délai estimé</p>
+            <p class="text-sm font-bold">30 – 45 minutes</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="space-y-3">
+        <button onclick="placeWhatsApp()" class="w-full flex items-center justify-center gap-3 py-4 bg-[#25D366] text-white font-bold uppercase tracking-[0.2em] text-xs hover:brightness-110 active:scale-[0.98] transition-all">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.847L.057 23.859c-.077.301.198.578.499.499l6.102-1.458A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 01-5.003-1.375l-.359-.213-3.723.889.917-3.626-.234-.374A9.78 9.78 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Commander via WhatsApp
+        </button>
+
+      </div>
+      <p class="text-[10px] text-center text-[#e5e2e1]/30 uppercase tracking-widest">En commandant, vous acceptez nos conditions de livraison</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SUCCESS SCREEN ====== -->
+<div id="success-screen" class="fixed inset-0 z-[80] bg-black/95 flex-col items-center justify-center text-center p-8">
+  <div class="text-6xl mb-6">🍣</div>
+  <h2 class="font-headline text-3xl text-[#e9c176] mb-4">Commande Envoyée!</h2>
+  <p class="text-[#d1c5b4] mb-2">Merci pour votre commande.</p>
+  <p class="text-[#e9c176] font-bold text-xl mb-8">30 – 45 minutes</p>
+  <button onclick="resetOrder()" class="btn-gold px-8 py-3">Nouvelle Commande</button>
+</div>
+
+<!-- ====== MAIN CONTENT ====== -->
+<main class="main-content">
+
+<!-- ====== HERO ====== -->
+<section class="relative min-h-screen flex items-center px-6 md:px-16 overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0 z-0">
+    <img src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=1800&q=80" 
+         alt="Sushi" class="w-full h-full object-cover opacity-35"/>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#131313] via-[#131313]/85 to-[#131313]/40"></div>
+    <div class="absolute inset-0 bamboo-pattern"></div>
+  </div>
+  <!-- Glow orbs -->
+  <div class="absolute right-[-10%] top-[10%] w-[40%] h-[50%] rounded-full bg-[#c0392b]/15 blur-[120px] pointer-events-none z-0"></div>
+  <div class="absolute right-[20%] bottom-[5%] w-[25%] h-[35%] rounded-full bg-[#e9c176]/10 blur-[100px] pointer-events-none z-0"></div>
+
+  <div class="relative z-10 max-w-3xl pt-24 pb-16">
+    <div class="hero-title">
+      <span class="text-[#e9c176]/80 font-body tracking-[0.4em] uppercase text-xs block mb-5">— Fresh and Homemade —</span>
+      <h1 class="text-5xl md:text-7xl font-headline font-bold text-[#e5e2e1] leading-tight mb-4">
+        Fresh Sushi.<br/>
+        <span class="text-[#e9c176]">Authentic</span> Taste.
+      </h1>
+    </div>
+    <p class="hero-sub text-[#d1c5b4] text-lg font-light max-w-lg mb-10 leading-relaxed">
+      Sushi artisanal préparé avec passion. Chaque pièce est une œuvre fraîche, livrée directement chez vous.
+    </p>
+    <div class="hero-btns flex flex-col sm:flex-row gap-4">
+      <a href="#menu" class="btn-gold px-10 py-4 text-center">Voir le Menu</a>
+      <button onclick="openCart()" class="px-10 py-4 border border-[#e9c176]/40 text-[#e9c176] font-bold uppercase tracking-widest text-xs hover:bg-[#e9c176]/10 transition-all active:scale-95">
+        Commander →
+      </button>
+    </div>
+    <!-- Quick stats -->
+    <div class="mt-16 flex gap-10">
+      <div>
+        <div class="font-headline text-2xl text-[#e9c176] font-bold">100%</div>
+        <div class="text-xs uppercase tracking-widest text-[#d1c5b4]/60 mt-0.5">Fait Maison</div>
+      </div>
+      <div class="w-px bg-[#e9c176]/15"></div>
+      <div>
+        <div class="font-headline text-2xl text-[#e9c176] font-bold">30–45</div>
+        <div class="text-xs uppercase tracking-widest text-[#d1c5b4]/60 mt-0.5">Min Livraison</div>
+      </div>
+      <div class="w-px bg-[#e9c176]/15"></div>
+      <div>
+        <div class="font-headline text-2xl text-[#e9c176] font-bold">Fresh</div>
+        <div class="text-xs uppercase tracking-widest text-[#d1c5b4]/60 mt-0.5">Chaque Jour</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MENU ====== -->
+<section id="menu" class="py-20 px-5 md:px-12">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="text-center mb-14 fade-up">
+      <span class="text-[#e9c176]/60 text-xs uppercase tracking-[0.4em]">Notre Carte</span>
+      <h2 class="font-headline text-4xl md:text-5xl text-[#e5e2e1] mt-3 mb-4">Menu KutaSushi</h2>
+      <div class="w-16 h-px bg-[#e9c176]/40 mx-auto"></div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex overflow-x-auto no-scrollbar gap-2 mb-10 pb-2 fade-up">
+      <button class="cat-tab active px-5 py-2.5 text-xs font-bold uppercase tracking-widest whitespace-nowrap bg-[#353534] text-[#d1c5b4]" onclick="filterCat('all')" data-cat="all">Tout</button>
+      <button class="cat-tab px-5 py-2.5 text-xs font-bold uppercase tracking-widest whitespace-nowrap bg-[#353534] text-[#d1c5b4]" onclick="filterCat('maki')" data-cat="maki">Maki</button>
+      <button class="cat-tab px-5 py-2.5 text-xs font-bold uppercase tracking-widest whitespace-nowrap bg-[#353534] text-[#d1c5b4]" onclick="filterCat('nigiri')" data-cat="nigiri">Nigiri</button>
+      <button class="cat-tab px-5 py-2.5 text-xs font-bold uppercase tracking-widest whitespace-nowrap bg-[#353534] text-[#d1c5b4]" onclick="filterCat('california')" data-cat="california">California Roll</button>
+      <button class="cat-tab px-5 py-2.5 text-xs font-bold uppercase tracking-widest whitespace-nowrap bg-[#353534] text-[#d1c5b4]" onclick="filterCat('box')" data-cat="box" id="boxes">Box Selection</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="space-y-12"></div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section id="contact" class="py-20 px-5 md:px-12 bg-[#0e0e0e] wave-pattern">
+  <div class="max-w-4xl mx-auto text-center fade-up">
+    <span class="text-[#e9c176]/60 text-xs uppercase tracking-[0.4em]">Nous Contacter</span>
+    <h2 class="font-headline text-3xl md:text-4xl text-[#e5e2e1] mt-3 mb-8">Commandez Maintenant</h2>
+    <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+      <a href="https://wa.me/213541053547" target="_blank" class="flex items-center gap-3 bg-[#25D366] text-white px-8 py-4 font-bold uppercase tracking-widest text-xs hover:brightness-110 transition-all">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.847L.057 23.859c-.077.301.198.578.499.499l6.102-1.458A11.938 11.938 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.797 9.797 0 01-5.003-1.375l-.359-.213-3.723.889.917-3.626-.234-.374A9.78 9.78 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+        WhatsApp: 0541 05 35 47
+      </a>
+      <a href="tel:0541053547" class="flex items-center gap-3 border border-[#e9c176]/30 text-[#e9c176] px-8 py-4 font-bold uppercase tracking-widest text-xs hover:bg-[#e9c176]/10 transition-all">
+        <span class="material-symbols-outlined text-base">phone</span>
+        0541 05 35 47
+      </a>
+      <a href="https://instagram.com/kutasushi" target="_blank" class="flex items-center gap-3 border border-[#e9c176]/30 text-[#e9c176] px-8 py-4 font-bold uppercase tracking-widest text-xs hover:bg-[#e9c176]/10 transition-all">
+        <span class="material-symbols-outlined text-base">photo_camera</span>
+        @kutasushi
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="bg-[#0a0a0a] py-12 px-8 border-t border-[#e9c176]/10">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
+    <div>
+      <div class="font-headline text-[#e9c176] text-xl font-bold mb-2">Kutasushi</div>
+      <p class="text-xs text-[#e5e2e1]/30 tracking-widest uppercase">Fresh and Homemade</p>
+      <p class="text-xs text-[#e5e2e1]/25 mt-3 leading-relaxed max-w-xs">Sushi artisanal frais, préparé avec amour et livré chez vous en Algérie.</p>
+    </div>
+    <div class="space-y-2">
+      <h5 class="text-[10px] uppercase tracking-[0.3em] font-bold text-[#e9c176] mb-3">Menu</h5>
+      <a href="#menu" class="block text-xs text-[#e5e2e1]/40 hover:text-[#e9c176] transition-colors">Maki – 8 pièces</a>
+      <a href="#menu" class="block text-xs text-[#e5e2e1]/40 hover:text-[#e9c176] transition-colors">Nigiri – 8 pièces</a>
+      <a href="#menu" class="block text-xs text-[#e5e2e1]/40 hover:text-[#e9c176] transition-colors">California Roll – 8 pièces</a>
+      <a href="#boxes" class="block text-xs text-[#e5e2e1]/40 hover:text-[#e9c176] transition-colors">Box Selection</a>
+    </div>
+    <div class="space-y-2">
+      <h5 class="text-[10px] uppercase tracking-[0.3em] font-bold text-[#e9c176] mb-3">Contact</h5>
+      <p class="text-xs text-[#e5e2e1]/40">📱 0541 05 35 47</p>
+      <p class="text-xs text-[#e5e2e1]/40">📸 @kutasushi</p>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto mt-10 pt-6 border-t border-[#e9c176]/5 text-center">
+    <p class="text-[10px] text-[#e5e2e1]/20 tracking-widest uppercase">© 2025 KutaSushi. Fait avec ❤️ en Algérie.</p>
+  </div>
+</footer>
+
+<!-- ====== MOBILE BOTTOM NAV ====== -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-16 bg-[#131313]/97 backdrop-blur-xl z-50 border-t border-[#e9c176]/10">
+  <a href="#" class="flex flex-col items-center gap-0.5 text-[#e5e2e1]/50">
+    <span class="material-symbols-outlined text-xl">home</span>
+    <span class="text-[9px] uppercase tracking-wider">Accueil</span>
+  </a>
+  <a href="#menu" class="flex flex-col items-center gap-0.5 text-[#e5e2e1]/50">
+    <span class="material-symbols-outlined text-xl">restaurant_menu</span>
+    <span class="text-[9px] uppercase tracking-wider">Menu</span>
+  </a>
+  <button onclick="openCart()" class="flex flex-col items-center gap-0.5 text-[#e9c176] relative">
+    <span class="material-symbols-outlined text-xl ms-filled">shopping_bag</span>
+    <span id="mobile-cart-count" class="absolute -top-1 -right-1 bg-secondary text-on-secondary text-[9px] w-4 h-4 flex items-center justify-center rounded-full font-bold hidden">0</span>
+    <span class="text-[9px] uppercase tracking-wider">Panier</span>
+  </button>
+  <a href="#contact" class="flex flex-col items-center gap-0.5 text-[#e5e2e1]/50">
+    <span class="material-symbols-outlined text-xl">phone</span>
+    <span class="text-[9px] uppercase tracking-wider">Contact</span>
+  </a>
+</nav>
+
+</main>
+
+<!-- ====== JAVASCRIPT ====== -->
+<script>
+// ===== MENU DATA =====
+const menuData = {
+  maki: {
+    label: "Maki",
+    subtitle: "8 Pièces",
+    color: "#c0392b",
+    image: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=800&q=80",
+    items: [
+      { id: "m1", name: "Maki Végétarien", desc: "Nori, riz vinagré, avocat, concombre.", price: 800, img: "https://images.unsplash.com/photo-1562802378-063ec186a863?w=300&q=70" },
+      { id: "m2", name: "Maki Surimi", desc: "Nori, riz vinagré, surimi.", price: 800, img: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=300&q=70" },
+      { id: "m3", name: "Maki Thon", desc: "Nori, riz vinagré, thon.", price: 1000, img: "https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=300&q=70" },
+      { id: "m4", name: "Maki Crevettes", desc: "Nori, riz vinagré, crevettes.", price: 1500, img: "https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=300&q=70" },
+      { id: "m5", name: "Maki Saumon", desc: "Nori, riz vinagré, saumon (fumé ou frais).", price: 1500, img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=300&q=70" },
+      { id: "m6", name: "Maki Kuta Combo", desc: "Nori, riz vinagré, mix au choix: saumon, avocat, concombre, thon, crevettes, surimi.", price: 1600, img: "https://images.unsplash.com/photo-1553621042-f6e147245754?w=300&q=70" },
+    ]
+  },
+  nigiri: {
+    label: "Nigiri",
+    subtitle: "8 Pièces",
+    color: "#c0392b",
+    image: "https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=800&q=80",
+    items: [
+      { id: "n1", name: "Nigiri Végétarien", desc: "Riz vinagré, avocat.", price: 800, img: "https://images.unsplash.com/photo-1562802378-063ec186a863?w=300&q=70" },
+      { id: "n2", name: "Nigiri Thon", desc: "Riz vinagré, thon frais.", price: 1200, img: "https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=300&q=70" },
+      { id: "n3", name: "Nigiri Crevettes", desc: "Riz vinagré, crevettes cuites.", price: 1500, img: "https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=300&q=70" },
+      { id: "n4", name: "Nigiri Saumon", desc: "Riz vinagré, saumon (fumé ou frais).", price: 1500, img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=300&q=70" },
+      { id: "n5", name: "Nigiri Combo Mix", desc: "Assortiment de nigiri: thon, saumon, crevettes, surimi.", price: 1800, img: "https://images.unsplash.com/photo-1553621042-f6e147245754?w=300&q=70" },
+    ]
+  },
+  california: {
+    label: "California Roll",
+    subtitle: "8 Pièces",
+    color: "#c0392b",
+    image: "https://images.unsplash.com/photo-1553621042-f6e147245754?w=800&q=80",
+    items: [
+      { id: "c1", name: "California Roll Végétarièn", desc: "Nori, riz vinagré, avocat, concombre.", price: 800, img: "https://images.unsplash.com/photo-1562802378-063ec186a863?w=300&q=70" },
+      { id: "c2", name: "California Roll Surimi", desc: "Nori, riz vinagré, surimi.", price: 1000, img: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=300&q=70" },
+      { id: "c3", name: "California Roll Thon", desc: "Nori, riz vinagré, thon (frais ou en conserve).", price: 1200, img: "https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=300&q=70" },
+      { id: "c4", name: "California Roll Crevettes", desc: "Nori, riz vinagré, crevettes.", price: 1500, img: "https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=300&q=70" },
+      { id: "c5", name: "California Roll Saumon", desc: "Nori, riz vinagré, saumon (fumé ou frais).", price: 1500, img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=300&q=70" },
+      { id: "c6", name: "California Roll Kuta Combo", desc: "Nori, riz vinagré, mix au choix: saumon, avocat, concombre, thon, crevettes, surimi.", price: 1800, img: "https://images.unsplash.com/photo-1553621042-f6e147245754?w=300&q=70" },
+    ]
+  },
+  box: {
+    label: "Box Selection",
+    subtitle: "Spécial",
+    color: "#c0392b",
+    image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800&q=80",
+    items: [
+      { id: "b1", name: "Box Family", desc: "Un mix savoureux de 24 pièces (Maki, California, Nigiri). Idéal pour partager en famille.", price: 4800, img: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=300&q=70", large: true },
+      { id: "b2", name: "Box Party", desc: "Un festin de 42 pièces pour vos moments spéciaux. La totale!", price: 8500, img: "https://images.unsplash.com/photo-1553621042-f6e147245754?w=300&q=70", large: true },
+    ]
+  }
+};
+
+// ===== CART STATE =====
+let cart = {};
+let isDelivery = true;
+let geoLink = "";
+
+// ===== RENDER MENU =====
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = '';
+  const cats = filter === 'all' ? Object.keys(menuData) : [filter];
+  
+  cats.forEach(cat => {
+    const category = menuData[cat];
+    const section = document.createElement('div');
+    section.className = 'fade-up';
+    section.setAttribute('data-cat', cat);
+    
+    // Category header
+    const header = `
+      <div class="flex items-center gap-4 mb-6">
+        <span class="cat-badge">${category.label} – ${category.subtitle}</span>
+        <div class="flex-1 h-px bg-[#e9c176]/10"></div>
+      </div>
+    `;
+    
+    // Items grid
+    const isBox = cat === 'box';
+    const itemsHTML = category.items.map(item => {
+      const inCart = cart[item.id]?.qty || 0;
+      return `
+        <div class="menu-card bg-[#1c1b1b] overflow-hidden ${isBox ? 'flex flex-col md:flex-row' : ''}">
+          <div class="${isBox ? 'md:w-64 h-48 md:h-auto' : 'h-40'} overflow-hidden flex-shrink-0 relative">
+            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover" loading="lazy" 
+                 onerror="this.src='https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=300&q=70'"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <h4 class="font-headline font-bold text-[#e5e2e1] text-base leading-tight">${item.name}</h4>
+                <span class="price-badge flex-shrink-0">${item.price.toLocaleString()} DA</span>
+              </div>
+              <p class="text-[#d1c5b4]/70 text-xs leading-relaxed">${item.desc}</p>
+              ${isBox ? `<div class="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-[#e9c176]/70"><span class="material-symbols-outlined text-[14px]">star</span>${cat === 'b1' ? '24 pièces' : item.id === 'b2' ? '42 pièces' : ''}</div>` : ''}
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              ${inCart > 0 ? `
+                <div class="flex items-center gap-2">
+                  <button class="qty-btn" onclick="updateQty('${item.id}', -1)">
+                    <span class="material-symbols-outlined text-[18px]">remove</span>
+                  </button>
+                  <span class="text-[#e9c176] font-bold text-sm w-6 text-center">${inCart}</span>
+                  <button class="qty-btn" onclick="updateQty('${item.id}', 1)">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+                </div>
+              ` : `<div></div>`}
+              <button class="add-btn bg-[#e9c176] text-[#412d00] px-5 py-2 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${inCart > 0 ? 'bg-[#c5a059]' : ''}" 
+                      onclick="addToCart('${item.id}', '${cat}')">
+                <span class="material-symbols-outlined text-[14px]">add</span>
+                Ajouter
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    section.innerHTML = header + `
+      <div class="grid grid-cols-1 ${isBox ? 'md:grid-cols-1 lg:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'} gap-4 mb-4">
+        ${itemsHTML}
+      </div>
+    `;
+    
+    grid.appendChild(section);
+  });
+  
+  // Animate
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.fade-up').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 100);
+    });
+  });
+}
+
+// ===== FILTER CATEGORIES =====
+function filterCat(cat) {
+  document.querySelectorAll('.cat-tab').forEach(t => {
+    t.classList.remove('active');
+    t.style.background = '#353534';
+    t.style.color = '#d1c5b4';
+  });
+  const active = document.querySelector(`[data-cat="${cat}"]`);
+  if(active) { active.classList.add('active'); }
+  renderMenu(cat);
+}
+
+// ===== CART FUNCTIONS =====
+function addToCart(id, cat) {
+  const item = menuData[cat].items.find(i => i.id === id);
+  if(!item) return;
+  
+  if(!cart[id]) {
+    cart[id] = { ...item, cat, qty: 0 };
+  }
+  cart[id].qty++;
+  
+  updateCartUI();
+  renderMenu(document.querySelector('.cat-tab.active')?.dataset.cat || 'all');
+  
+  // Badge pulse
+  const badge = document.getElementById('cart-count');
+  badge.classList.add('cart-badge-pulse');
+  setTimeout(() => badge.classList.remove('cart-badge-pulse'), 400);
+}
+
+function updateQty(id, delta) {
+  if(!cart[id]) return;
+  cart[id].qty += delta;
+  if(cart[id].qty <= 0) delete cart[id];
+  updateCartUI();
+  renderMenu(document.querySelector('.cat-tab.active')?.dataset.cat || 'all');
+}
+
+function updateCartUI() {
+  const items = Object.values(cart);
+  const totalItems = items.reduce((s, i) => s + i.qty, 0);
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const delivery = isDelivery ? 200 : 0;
+  const total = subtotal + delivery;
+  
+  // Update counts
+  ['cart-count', 'mobile-cart-count'].forEach(id => {
+    const el = document.getElementById(id);
+    if(totalItems > 0) { el.textContent = totalItems; el.classList.remove('hidden'); }
+    else el.classList.add('hidden');
+  });
+  
+  // Cart totals
+  document.getElementById('cart-subtotal').textContent = subtotal.toLocaleString() + ' DA';
+  document.getElementById('cart-delivery').textContent = isDelivery ? '200 DA' : 'Gratuit';
+  document.getElementById('cart-total').textContent = total.toLocaleString() + ' DA';
+  
+  // Checkout button
+  document.getElementById('checkout-btn').disabled = items.length === 0;
+  
+  // Cart items list
+  const cartItemsEl = document.getElementById('cart-items');
+  const empty = document.getElementById('cart-empty');
+  
+  if(items.length === 0) {
+    empty.style.display = 'flex';
+    // Remove item cards
+    cartItemsEl.querySelectorAll('.cart-item-card').forEach(e => e.remove());
+  } else {
+    empty.style.display = 'none';
+    // Rebuild item cards
+    cartItemsEl.querySelectorAll('.cart-item-card').forEach(e => e.remove());
+    items.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'cart-item-card flex gap-3 items-start';
+      div.innerHTML = `
+        <div class="w-16 h-16 flex-shrink-0 overflow-hidden bg-[#2a2a2a]">
+          <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover"/>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex justify-between items-start gap-2">
+            <h4 class="text-xs font-bold text-[#e5e2e1] leading-tight">${item.name}</h4>
+            <span class="text-[#e9c176] text-xs font-bold flex-shrink-0">${(item.price * item.qty).toLocaleString()} DA</span>
+          </div>
+          <p class="text-[10px] text-[#d1c5b4]/50 mt-0.5">${item.price.toLocaleString()} DA × ${item.qty}</p>
+          <div class="flex items-center gap-2 mt-2">
+            <button class="qty-btn" onclick="updateQty('${item.id}', -1)">
+              <span class="material-symbols-outlined text-[16px]">remove</span>
+            </button>
+            <span class="text-[#e9c176] font-bold text-xs w-5 text-center">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty('${item.id}', 1)">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+            </button>
+          </div>
+        </div>
+      `;
+      cartItemsEl.appendChild(div);
+    });
+  }
+  
+  // Update checkout modal if open
+  updateCheckoutSummary();
+}
+
+function setDelivery(val) {
+  isDelivery = val;
+  document.getElementById('del-toggle').classList.toggle('active', val);
+  document.getElementById('pick-toggle').classList.toggle('active', !val);
+  document.getElementById('co-del').classList.toggle('active', val);
+  document.getElementById('co-pick').classList.toggle('active', !val);
+  document.getElementById('address-section').style.display = val ? 'block' : 'none';
+  updateCartUI();
+  updateCheckoutSummary();
+}
+
+function syncToggles() {
+  updateCartUI();
+}
+
+// ===== CART OPEN/CLOSE =====
+function openCart() {
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== CHECKOUT MODAL =====
+function openCheckout() {
+  if(Object.keys(cart).length === 0) return;
+  closeCart();
+  updateCheckoutSummary();
+  document.getElementById('checkout-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkout-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function updateCheckoutSummary() {
+  const items = Object.values(cart);
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const delivery = isDelivery ? 200 : 0;
+  const total = subtotal + delivery;
+  
+  document.getElementById('co-subtotal').textContent = subtotal.toLocaleString() + ' DA';
+  document.getElementById('co-delivery').textContent = isDelivery ? '200 DA' : 'Gratuit';
+  document.getElementById('co-total').textContent = total.toLocaleString() + ' DA';
+  
+  const coItems = document.getElementById('co-items');
+  coItems.innerHTML = items.map(i => `
+    <div class="flex justify-between">
+      <span>${i.name} ×${i.qty}</span>
+      <span class="text-[#e9c176]">${(i.price * i.qty).toLocaleString()} DA</span>
+    </div>
+  `).join('');
+}
+
+// ===== GEOLOCATION =====
+function getLocation() {
+  const msg = document.getElementById('location-msg');
+  msg.className = 'text-xs text-[#e9c176]/70';
+  msg.style.display = 'block';
+  msg.textContent = '📍 Localisation en cours...';
+  
+  if(!navigator.geolocation) {
+    msg.textContent = '❌ Géolocalisation non supportée. Entrez votre adresse manuellement.';
+    msg.className = 'text-xs text-red-400';
+    return;
+  }
+  
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lng = pos.coords.longitude.toFixed(6);
+      geoLink = `https://maps.google.com/?q=${lat},${lng}`;
+      
+      msg.textContent = `✅ Position récupérée (${lat}, ${lng})`;
+      msg.className = 'text-xs text-green-400';
+      
+      const addr = document.getElementById('f-address');
+      if(!addr.value) addr.value = `Position GPS: ${lat}, ${lng}`;
+      
+      const linkContainer = document.getElementById('map-link-container');
+      const link = document.getElementById('map-link');
+      link.href = geoLink;
+      link.querySelector('span + span').textContent = `Voir sur Google Maps (${lat}, ${lng})`;
+      linkContainer.classList.remove('hidden');
+    },
+    err => {
+      msg.textContent = '❌ Permission refusée. Veuillez entrer votre adresse manuellement.';
+      msg.className = 'text-xs text-red-400';
+      geoLink = '';
+    }
+  );
+}
+
+// ===== BUILD ORDER MESSAGE =====
+function buildOrderMessage() {
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const address = document.getElementById('f-address').value.trim();
+  const notes = document.getElementById('f-notes').value.trim();
+  
+  if(!name || !phone || (isDelivery && !address)) {
+    alert('⚠️ Veuillez remplir tous les champs obligatoires (nom, téléphone' + (isDelivery ? ', adresse' : '') + ').');
+    return null;
+  }
+  
+  const items = Object.values(cart);
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const delivery = isDelivery ? 200 : 0;
+  const total = subtotal + delivery;
+  
+  let msg = `🍣 *NOUVELLE COMMANDE – KUTASUSHI*\n\n`;
+  msg += `👤 *Client:* ${name}\n`;
+  msg += `📱 *Téléphone:* ${phone}\n`;
+  msg += isDelivery 
+    ? `🏠 *Adresse:* ${address || 'Non fournie'}\n`
+    : `🏪 *Mode:* Retrait en boutique\n`;
+  if(geoLink) msg += `📍 *Position:* ${geoLink}\n`;
+  if(notes) msg += `📝 *Notes:* ${notes}\n`;
+  msg += `\n📋 *COMMANDE:*\n`;
+  items.forEach(i => {
+    msg += `• ${i.name} ×${i.qty} = ${(i.price * i.qty).toLocaleString()} DA\n`;
+  });
+  msg += `\n💰 *Sous-total:* ${subtotal.toLocaleString()} DA\n`;
+  msg += `🚚 *Livraison:* ${delivery > 0 ? delivery + ' DA' : 'Gratuit'}\n`;
+  msg += `✅ *TOTAL: ${total.toLocaleString()} DA*\n`;
+  msg += `\n⏱ Délai estimé: 30–45 minutes`;
+  
+  return msg;
+}
+
+// ===== WHATSAPP ORDER =====
+function placeWhatsApp() {
+  const msg = buildOrderMessage();
+  if(!msg) return;
+  const encoded = encodeURIComponent(msg);
+  window.open(`https://wa.me/213541053547?text=${encoded}`, '_blank');
+  showSuccess();
+}
+
+
+
+// ===== SUCCESS =====
+function showSuccess() {
+  closeCheckout();
+  document.getElementById('success-screen').classList.add('show');
+}
+
+function resetOrder() {
+  cart = {};
+  geoLink = '';
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-phone').value = '';
+  document.getElementById('f-address').value = '';
+  document.getElementById('f-notes').value = '';
+  document.getElementById('location-msg').style.display = 'none';
+  document.getElementById('map-link-container').classList.add('hidden');
+  document.getElementById('success-screen').classList.remove('show');
+  updateCartUI();
+  renderMenu('all');
+}
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('main-nav');
+  if(window.scrollY > 50) nav.classList.add('nav-scrolled');
+  else nav.classList.remove('nav-scrolled');
+});
+
+// ===== INTERSECTION OBSERVER for fade-up =====
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  renderMenu('all');
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+});
+</script>
+</body>
+</html>
